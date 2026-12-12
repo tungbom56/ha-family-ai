@@ -1,0 +1,25 @@
+name: Bug Report
+description: Báo cáo lỗi Trợ lý gia đình
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản ha_family_ai & Home Assistant
+      placeholder: "Ví dụ: ha_family_ai 2.0.0 / HA Core 2026.11.2"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả lỗi & các bước tái hiện
+      description: Không dán token, mật khẩu, Chat ID hoặc thông tin cá nhân vào issue.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log liên quan (đã ẩn thông tin nhạy cảm)
+    validations:
+      required: false

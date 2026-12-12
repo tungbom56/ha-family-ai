@@ -1,0 +1,11 @@
+name: Feature Request
+description: Đề xuất cải tiến HA FAMILY AI
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Mô tả đề xuất
+    validations:
+      required: true

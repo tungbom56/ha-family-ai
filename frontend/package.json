@@ -1,0 +1,11 @@
+{
+  "name": "ha-family-ai-frontend",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Zero-dependency Vietnamese Web Component UI for HA Family AI",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node --check src/ha-family-ai-panel.js"
+  }
+}

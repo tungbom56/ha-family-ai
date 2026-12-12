@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Family Assistant",
+        "description": "Configure Vietnamese Lunar Calendar, family events, school schedule, and local AI assistant (100% local-first).",
+        "data": {
+          "timezone": "Timezone",
+          "enable_panel": "Show sidebar panel in Home Assistant",
+          "sidebar_title": "Sidebar title"
+        }
+      }
+    },
+    "error": {
+      "invalid_title": "Sidebar title cannot be empty."
+    },
+    "abort": {
+      "already_configured": "Family Assistant is already configured on this system."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Family Assistant Options",
+        "data": {
+          "enable_panel": "Show sidebar panel in Home Assistant",
+          "sidebar_title": "Sidebar title",
+          "show_almanac_details": "Show full Vietnamese almanac details",
+          "cache_max_days": "Maximum days to cache calendar (30-730)"
+        }
+      }
+    },
+    "error": {
+      "invalid_title": "Sidebar title cannot be empty."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "lunar_today": {
+        "name": "Lunar today"
+      },
+      "upcoming_event": {
+        "name": "Upcoming family event"
+      },
+      "family_next_event": {
+        "name": "Family next event"
+      },
+      "family_events_today": {
+        "name": "Family events today"
+      },
+      "family_reminders_today": {
+        "name": "Family reminders today"
+      },
+      "family_school_today": {
+        "name": "Family school classes today"
+      },
+      "family_next_reminder": {
+        "name": "Family next reminder"
+      }
+    },
+    "calendar": {
+      "family_calendar": {
+        "name": "Family events"
+      },
+      "family_reminders": {
+        "name": "Family reminders"
+      }
+    },
+    "todo": {
+      "family_tasks": {
+        "name": "Family tasks"
+      }
+    }
+  }
+}

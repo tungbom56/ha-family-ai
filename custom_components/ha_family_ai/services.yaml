@@ -1,0 +1,213 @@
+convert_date:
+  name: Quy đổi ngày Dương / Âm lịch Việt Nam
+  description: Quy đổi ngày giữa Dương lịch và Âm lịch Việt Nam (UTC+7) cùng chi tiết lịch vạn niên.
+  fields:
+    conversion_type:
+      name: Kiểu quy đổi
+      description: Chọn hướng quy đổi (solar_to_lunar hoặc lunar_to_solar).
+      required: true
+      example: solar_to_lunar
+      selector:
+        select:
+          options:
+            - label: Dương lịch sang Âm lịch
+              value: solar_to_lunar
+            - label: Âm lịch sang Dương lịch
+              value: lunar_to_solar
+    day:
+      name: Ngày
+      description: Ngày cần quy đổi (1-31).
+      required: true
+      example: 10
+      selector:
+        number:
+          min: 1
+          max: 31
+          step: 1
+          mode: box
+    month:
+      name: Tháng
+      description: Tháng cần quy đổi (1-12).
+      required: true
+      example: 12
+      selector:
+        number:
+          min: 1
+          max: 12
+          step: 1
+          mode: box
+    year:
+      name: Năm
+      description: Năm cần quy đổi (1800-2199).
+      required: true
+      example: 2026
+      selector:
+        number:
+          min: 1800
+          max: 2199
+          step: 1
+          mode: box
+    is_leap_month:
+      name: Tháng nhuận
+      description: Đánh dấu nếu ngày âm lịch nhập vào thuộc tháng nhuận (chỉ áp dụng khi lunar_to_solar).
+      required: false
+      default: false
+      selector:
+        boolean: {}
+
+create_event:
+  name: Tạo sự kiện gia đình / nhắc việc
+  description: Tạo sự kiện mới (âm lịch hoặc dương lịch) trong kho dữ liệu cục bộ của HA Family AI.
+  fields:
+    title:
+      name: Tiêu đề sự kiện
+      required: true
+      selector:
+        text: {}
+    category:
+      name: Loại sự kiện
+      required: true
+      selector:
+        select:
+          options:
+            - sinh_nhat
+            - gio
+            - le
+            - ky_niem
+            - cong_viec
+            - nhac_viec
+            - lich_hoc_truong
+            - hoc_them
+    calendar_type:
+      name: Loại lịch
+      required: false
+      default: solar
+      selector:
+        select:
+          options:
+            - solar
+            - lunar
+    start_date:
+      name: Ngày dương lịch (YYYY-MM-DD)
+      required: false
+      selector:
+        text: {}
+    day:
+      name: Ngày âm lịch
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 30
+          mode: box
+    month:
+      name: Tháng âm lịch
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 12
+          mode: box
+    year:
+      name: Năm âm lịch (tùy chọn)
+      required: false
+      selector:
+        number:
+          min: 1800
+          max: 2199
+          mode: box
+
+complete_reminder:
+  name: Đánh dấu hoàn thành nhắc việc
+  description: Đánh dấu hoàn thành một lần diễn ra và hủy các nhắc nhở tương lai của lần đó.
+  fields:
+    event_id:
+      name: ID sự kiện
+      required: true
+      selector:
+        text: {}
+    occurrence_date:
+      name: Ngày diễn ra (YYYY-MM-DD)
+      required: true
+      selector:
+        text: {}
+
+snooze_reminder:
+  name: Hoãn nhắc việc (Snooze)
+  description: Hoãn một lần nhắc thêm N phút.
+  fields:
+    event_id:
+      name: ID sự kiện
+      required: true
+      selector:
+        text: {}
+    occurrence_date:
+      name: Ngày diễn ra (YYYY-MM-DD)
+      required: true
+      selector:
+        text: {}
+    minutes:
+      name: Số phút hoãn
+      required: false
+      default: 15
+      selector:
+        number:
+          min: 1
+          max: 1440
+          mode: box
+
+export_backup:
+  name: Xuất bản sao lưu JSON (có SHA256)
+  description: Xuất toàn bộ cấu hình và sự kiện cục bộ kèm mã kiểm tra SHA256 (không chứa secret).
+
+ask_family_ai:
+  name: Hỏi Trợ lý gia đình AI
+  description: Truy vấn lịch học, học thêm, đưa đón, sự kiện, nhắc việc và âm lịch từ dữ liệu thật (chỉ đọc).
+  fields:
+    question:
+      name: Câu hỏi tiếng Việt
+      required: true
+      selector:
+        text:
+
+query_schedule:
+  name: Truy vấn lịch gia đình có cấu trúc
+  description: Truy vấn lịch trường, học thêm, đưa đón, sự kiện hoặc nhắc việc theo học sinh và thời gian.
+  fields:
+    kind:
+      name: Loại truy vấn
+      default: agenda
+      selector:
+        select:
+          options:
+            - agenda
+            - school
+            - extra
+            - pickup
+            - dropoff
+            - next_class
+            - events
+            - reminders
+            - lunar
+    student:
+      name: Học sinh
+      default: all
+      selector:
+        text:
+    when:
+      name: Thời gian
+      default: hôm nay
+      selector:
+        text:
+
+dry_run_notifications:
+  name: Kiểm thử lịch nhắc (Dry-Run)
+  description: Xem trước toàn bộ trigger và thông báo sắp đến hạn trong N giờ tới mà không gửi thông báo thật hay phát loa.
+  fields:
+    hours_ahead:
+      name: Số giờ sắp tới
+      default: 24
+      selector:
+        number:
+          min: 1
+          max: 168

@@ -1,0 +1,20 @@
+{
+  "domain": "ha_family_ai",
+  "name": "Trợ lý gia đình",
+  "codeowners": [
+    "@tungbom56"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/tungbom56/ha-family-ai",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/tungbom56/ha-family-ai/issues",
+  "requirements": [],
+  "version": "2.0.0"
+}

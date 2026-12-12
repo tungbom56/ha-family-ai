@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Thiết lập Trợ lý gia đình",
+        "description": "Cấu hình cơ bản cho Lịch vạn niên và giao diện Trợ lý gia đình (vận hành 100% cục bộ).",
+        "data": {
+          "timezone": "Múi giờ",
+          "enable_panel": "Hiển thị mục trên thanh bên Home Assistant",
+          "sidebar_title": "Tên hiển thị trên thanh bên"
+        }
+      }
+    },
+    "error": {
+      "invalid_title": "Tên hiển thị không được để trống."
+    },
+    "abort": {
+      "already_configured": "Trợ lý gia đình đã được cấu hình trên hệ thống này."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tùy chọn Trợ lý gia đình",
+        "data": {
+          "enable_panel": "Hiển thị mục trên thanh bên Home Assistant",
+          "sidebar_title": "Tên hiển thị trên thanh bên",
+          "show_almanac_details": "Hiển thị đầy đủ chi tiết lịch vạn niên",
+          "cache_max_days": "Số ngày tối đa lưu cache lịch (30-730)"
+        }
+      }
+    },
+    "error": {
+      "invalid_title": "Tên hiển thị không được để trống."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "lunar_today": {
+        "name": "Âm lịch hôm nay"
+      },
+      "upcoming_event": {
+        "name": "Sự kiện gia đình sắp tới"
+      },
+      "family_next_event": {
+        "name": "Sự kiện gia đình kế tiếp"
+      },
+      "family_events_today": {
+        "name": "Sự kiện gia đình hôm nay"
+      },
+      "family_reminders_today": {
+        "name": "Nhắc việc gia đình hôm nay"
+      },
+      "family_school_today": {
+        "name": "Lịch học gia đình hôm nay"
+      },
+      "family_next_reminder": {
+        "name": "Nhắc việc kế tiếp"
+      }
+    },
+    "calendar": {
+      "family_calendar": {
+        "name": "Lịch sự kiện gia đình"
+      },
+      "family_reminders": {
+        "name": "Lịch nhắc việc gia đình"
+      }
+    },
+    "todo": {
+      "family_tasks": {
+        "name": "Việc cần làm gia đình"
+      }
+    }
+  }
+}
